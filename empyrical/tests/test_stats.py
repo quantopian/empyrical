@@ -44,6 +44,19 @@ class BaseTestCase(TestCase):
 
 
 class TestStats(BaseTestCase):
+    def test_capture_custom_annualization(self):
+        returns = np.array([0.04, -0.03, 0.02, -0.01])
+        benchmark = np.array([0.02, -0.02, 0.01, -0.02])
+        assert_allclose(
+            empyrical.capture(returns, benchmark, annualization=4),
+            (np.prod(1 + returns) - 1) / (np.prod(1 + benchmark) - 1))
+        assert_allclose(
+            empyrical.up_capture(returns, benchmark, annualization=4),
+            ((1.04 * 1.02) ** 2 - 1) / ((1.02 * 1.01) ** 2 - 1))
+        assert_allclose(
+            empyrical.down_capture(returns, benchmark, annualization=4),
+            ((0.97 * 0.99) ** 2 - 1) / (0.98 ** 4 - 1))
+
     # Simple benchmark, no drawdown
     simple_benchmark = pd.Series(
         np.array([0., 1., 0., 1., 0., 1., 0., 1., 0.]) / 100,

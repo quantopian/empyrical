@@ -1528,7 +1528,7 @@ def tail_ratio(returns):
         np.abs(np.percentile(returns, 5))
 
 
-def capture(returns, factor_returns, period=DAILY):
+def capture(returns, factor_returns, period=DAILY, annualization=None):
     """Compute capture ratio.
 
     Parameters
@@ -1549,6 +1549,10 @@ def capture(returns, factor_returns, period=DAILY):
             'weekly': 52
             'daily': 252
 
+    annualization : int, optional
+        Number of return periods per year, overriding `period` (e.g. 4 for
+        quarterly returns).
+
     Returns
     -------
     capture_ratio : float
@@ -1558,8 +1562,9 @@ def capture(returns, factor_returns, period=DAILY):
     See http://www.investopedia.com/terms/u/up-market-capture-ratio.asp for
     details.
     """
-    return (annual_return(returns, period=period) /
-            annual_return(factor_returns, period=period))
+    return (annual_return(returns, period=period, annualization=annualization) /
+            annual_return(factor_returns, period=period,
+                          annualization=annualization))
 
 
 def beta_fragility_heuristic(returns, factor_returns):
