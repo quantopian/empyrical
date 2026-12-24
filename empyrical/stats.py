@@ -770,8 +770,7 @@ def sortino_ratio(returns,
 
     Note
     -----
-    See `<https://www.sunrisecapital.com/wp-content/uploads/2014/06/Futures_
-    Mag_Sortino_0213.pdf>`__ for more details.
+    See `Sortino: A Sharper Ratio <https://www.cmegroup.com/content/dam/cmegroup/education/files/rr-sortino-a-sharper-ratio.pdf>`__ for more details.
 
     """
     allocated_output = out is None
@@ -849,8 +848,7 @@ def downside_risk(returns,
 
     Note
     -----
-    See `<https://www.sunrisecapital.com/wp-content/uploads/2014/06/Futures_
-    Mag_Sortino_0213.pdf>`__ for more details, specifically why using the
+    See `Sortino: A Sharper Ratio <https://www.cmegroup.com/content/dam/cmegroup/education/files/rr-sortino-a-sharper-ratio.pdf>`__ for more details, specifically why using the
     standard deviation of the negative returns is not correct.
     """
     allocated_output = out is None
